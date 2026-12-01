@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ثبت‌نام دانشجوی جدید</title>
+<style>
+body{font-family:Tahoma,sans-serif;line-height:2;max-width:900px;margin:0 auto;padding:16px}
+.hero{text-align:center;border:1px solid #000;padding:16px;margin-bottom:16px}
+.hero img{width:180px;height:180px;object-fit:contain}
+section.block{border:1px solid #000;padding:8px 20px;margin-bottom:16px}
+.actions{text-align:center;margin:16px 0}
+.btn{display:inline-block;border:1px solid #000;padding:6px 20px;margin:4px;color:#000;text-decoration:none;background:#fff;font:inherit;cursor:pointer}
+form{border:0}.field{margin-bottom:12px}.field.full{width:100%}
+label,legend{display:block}
+input[type=text],input[type=tel],input[type=date],select,input[type=file]{border:1px solid #000;padding:4px;font:inherit}
+fieldset{border:0;padding:0;margin:0 0 12px}
+.radios label{display:inline-block;margin-left:16px}
+.tags span{display:inline-block;border:1px solid #000;padding:0 10px;margin:2px}
+.photo{display:none}
+.err{color:red;display:block;font-size:13px}.hint{font-size:13px;display:block}
+#done{display:none;border:1px solid #000;padding:8px;margin-top:12px}
+footer{text-align:center;padding:16px}
+</style></head>
+<body>
+
+<main class="wrap">
+  <section class="block" style="margin-top:30px">
+    <h2>ثبت‌نام دانشجوی جدید</h2>
+    <form id="f" novalidate>
+      <div class="field"><label for="fn">نام</label><input type="text" id="fn" required autocomplete="given-name"><span class="err" id="e-fn"></span></div>
+      <div class="field"><label for="ln">نام خانوادگی</label><input type="text" id="ln" required autocomplete="family-name"><span class="err" id="e-ln"></span></div>
+      <div class="field"><label for="nid">کد ملی</label><input type="text" id="nid" inputmode="numeric" maxlength="10" required><span class="err" id="e-nid"></span></div>
+      <div class="field"><label for="ph">شماره تلفن</label><input type="tel" id="ph" inputmode="tel" maxlength="11" placeholder="09123456789" required autocomplete="tel"><span class="err" id="e-ph"></span></div>
+      <div class="field"><label for="bd">تاریخ تولد</label><input type="date" id="bd" required><span class="err" id="e-bd"></span></div>
+      <fieldset class="field"><legend>رشته‌های مورد علاقه (فنی و مهندسی)</legend><div class="radios"><label><input type="checkbox" name="major" value="مهندسی کامپیوتر"> مهندسی کامپیوتر</label><label><input type="checkbox" name="major" value="مهندسی برق"> مهندسی برق</label><label><input type="checkbox" name="major" value="مهندسی عمران"> مهندسی عمران</label><label><input type="checkbox" name="major" value="مهندسی مکانیک"> مهندسی مکانیک</label><label><input type="checkbox" name="major" value="مهندسی صنایع"> مهندسی صنایع</label><label><input type="checkbox" name="major" value="مهندسی معماری"> مهندسی معماری</label><label><input type="checkbox" name="major" value="مهندسی شیمی"> مهندسی شیمی</label></div><span class="err" id="e-major"></span></fieldset>
+      <fieldset class="field full"><legend>جنسیت</legend>
+        <div class="radios"><label><input type="radio" name="g" value="مرد"> مرد</label><label><input type="radio" name="g" value="زن"> زن</label></div>
+        <span class="err" id="e-g"></span></fieldset>
+      <div class="field full"><label for="dip">آپلود فایل دیپلم</label><input type="file" id="dip" accept=".pdf,.jpg,.jpeg,.png"><span class="hint">فرمت‌های PDF، JPG یا PNG</span><span class="err" id="e-dip"></span></div>
+      <div class="field full" style="flex-direction:row;gap:14px;flex-wrap:wrap">
+        <button class="btn primary" type="submit">ثبت‌نام</button>
+        <a class="btn ghost" href="index.html">بازگشت به صفحه اصلی</a>
+      </div>
+    </form>
+    <div id="done" role="status"></div>
+  </section>
+</main>
+
+<script>
+
+const $=id=>document.getElementById(id);
+const fa=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+function nidOk(v){ if(!/^\d{10}$/.test(v)||/^(\d)\1{9}$/.test(v))return false;
+  let s=0;for(let i=0;i<9;i++)s+=+v[i]*(10-i);const r=s%11,c=+v[9];return r<2?c===r:c===11-r;}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v={fn:$('fn').value.trim(),ln:$('ln').value.trim(),nid:fa($('nid').value.trim()),ph:fa($('ph').value.trim()),bd:$('bd').value,major:[...document.querySelectorAll('input[name=major]:checked')].map(x=>x.value),
+    g:(document.querySelector('input[name=g]:checked')||{}).value,dip:$('dip').files[0]};
+  const E={
+    fn:v.fn?'':'نام را وارد کنید.', ln:v.ln?'':'نام خانوادگی را وارد کنید.',
+    nid:nidOk(v.nid)?'':'کد ملی باید ۱۰ رقم و معتبر باشد.',
+    ph:/^09\d{9}$/.test(v.ph)?'':'شماره باید با ۰۹ شروع شود و ۱۱ رقم باشد.',
+    bd:v.bd?'':'تاریخ تولد را انتخاب کنید.', major:v.major.length?'':'حداقل یک رشته را انتخاب کنید.',
+    g:v.g?'':'جنسیت را انتخاب کنید.',
+    dip:!v.dip?'فایل دیپلم را انتخاب کنید.':(v.dip.size>5*1024*1024?'حجم فایل نباید بیشتر از ۵ مگابایت باشد.':'')
+  };
+  let bad=false;for(const k in E){$('e-'+k).textContent=E[k];if(E[k])bad=true;}
+  const d=$('done');
+  if(bad){d.style.display='none';return;}
+  d.style.display='block';
+  d.textContent=v.fn+' '+v.ln+' عزیز، ثبت‌نام شما در رشته‌های '+v.major.join('، ')+' با موفقیت ثبت شد.';
+  d.scrollIntoView({block:'center'});
+});
+
+</script>
+</body></html>
