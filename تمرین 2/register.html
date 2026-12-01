@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ثبت‌نام دانشجوی جدید</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            line-height: 2;
+            width: 850px;
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        .box {
+            border: 1px solid black;
+            padding: 5px 20px 15px 20px;
+            margin-bottom: 15px;
+        }
+        .row {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+        }
+        input[type="text"], input[type="date"], input[type="file"] {
+            border: 1px solid black;
+            padding: 4px;
+            width: 250px;
+        }
+        .check label, .gender label {
+            display: inline-block;
+            margin-left: 15px;
+        }
+        button {
+            border: 1px solid black;
+            background: white;
+            padding: 6px 25px;
+            font-family: Tahoma, sans-serif;
+            cursor: pointer;
+        }
+        .buttons a {
+            display: inline-block;
+            border: 1px solid black;
+            padding: 5px 20px;
+            margin-right: 8px;
+            color: black;
+            text-decoration: none;
+        }
+        #errors {
+            color: red;
+        }
+        #result {
+            border: 1px solid black;
+            padding: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>ثبت‌نام دانشجوی جدید</h2>
+
+        <form id="registerForm">
+            <div class="row">
+                <label for="name">نام</label>
+                <input type="text" id="name">
+            </div>
+
+            <div class="row">
+                <label for="family">نام خانوادگی</label>
+                <input type="text" id="family">
+            </div>
+
+            <div class="row">
+                <label for="code">کد ملی</label>
+                <input type="text" id="code" maxlength="10">
+            </div>
+
+            <div class="row">
+                <label for="phone">شماره تلفن</label>
+                <input type="text" id="phone" maxlength="11">
+            </div>
+
+            <div class="row">
+                <label for="birth">تاریخ تولد</label>
+                <input type="date" id="birth">
+            </div>
+
+            <div class="row check">
+                <label>رشته مورد علاقه (فنی و مهندسی)</label>
+                <label><input type="checkbox" name="major" value="مهندسی کامپیوتر"> مهندسی کامپیوتر</label>
+                <label><input type="checkbox" name="major" value="مهندسی برق"> مهندسی برق</label>
+                <label><input type="checkbox" name="major" value="مهندسی عمران"> مهندسی عمران</label>
+                <label><input type="checkbox" name="major" value="مهندسی مکانیک"> مهندسی مکانیک</label>
+                <label><input type="checkbox" name="major" value="مهندسی صنایع"> مهندسی صنایع</label>
+                <label><input type="checkbox" name="major" value="مهندسی معماری"> مهندسی معماری</label>
+                <label><input type="checkbox" name="major" value="مهندسی شیمی"> مهندسی شیمی</label>
+            </div>
+
+            <div class="row gender">
+                <label>جنسیت</label>
+                <label><input type="radio" name="gender" value="مرد"> مرد</label>
+                <label><input type="radio" name="gender" value="زن"> زن</label>
+            </div>
+
+            <div class="row">
+                <label for="diploma">آپلود فایل دیپلم</label>
+                <input type="file" id="diploma" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div id="errors"></div>
+
+            <div class="buttons">
+                <button type="submit">ثبت‌نام</button>
+                <a href="index.html">بازگشت به صفحه اصلی</a>
+            </div>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        var form = document.getElementById("registerForm");
+
+        // بررسی کد ملی
+        function checkCode(code) {
+            if (code.length != 10 || isNaN(code)) {
+                return false;
+            }
+            var sum = 0;
+            for (var i = 0; i < 9; i++) {
+                sum += Number(code[i]) * (10 - i);
+            }
+            var r = sum % 11;
+            var last = Number(code[9]);
+            if (r < 2) {
+                return last == r;
+            }
+            return last == 11 - r;
+        }
+
+        form.onsubmit = function (e) {
+            e.preventDefault();
+
+            var name = document.getElementById("name").value.trim();
+            var family = document.getElementById("family").value.trim();
+            var code = document.getElementById("code").value.trim();
+            var phone = document.getElementById("phone").value.trim();
+            var birth = document.getElementById("birth").value;
+            var file = document.getElementById("diploma").files[0];
+            var gender = document.querySelector("input[name='gender']:checked");
+            var majors = document.querySelectorAll("input[name='major']:checked");
+
+            var errors = [];
+
+            if (name == "") errors.push("نام را وارد کنید.");
+            if (family == "") errors.push("نام خانوادگی را وارد کنید.");
+            if (!checkCode(code)) errors.push("کد ملی معتبر نیست.");
+            if (phone.length != 11 || phone.substring(0, 2) != "09" || isNaN(phone)) {
+                errors.push("شماره تلفن باید ۱۱ رقم باشد و با 09 شروع شود.");
+            }
+            if (birth == "") errors.push("تاریخ تولد را انتخاب کنید.");
+            if (majors.length == 0) errors.push("حداقل یک رشته را انتخاب کنید.");
+            if (gender == null) errors.push("جنسیت را انتخاب کنید.");
+            if (file == undefined) errors.push("فایل دیپلم را انتخاب کنید.");
+
+            var errorBox = document.getElementById("errors");
+            var resultBox = document.getElementById("result");
+
+            if (errors.length > 0) {
+                errorBox.innerHTML = errors.join("<br>");
+                resultBox.style.display = "none";
+                return;
+            }
+
+            errorBox.innerHTML = "";
+            var list = [];
+            for (var i = 0; i < majors.length; i++) {
+                list.push(majors[i].value);
+            }
+            resultBox.innerHTML = name + " " + family + " عزیز، ثبت‌نام شما با موفقیت انجام شد. رشته‌های انتخابی: " + list.join("، ");
+            resultBox.style.display = "block";
+        };
+    </script>
+
+</body>
+</html>
