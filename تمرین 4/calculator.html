@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ماشین حساب</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: #eef3fb;
+            line-height: 2;
+            padding: 20px;
+        }
+
+        .box {
+            background-color: white;
+            border: 1px solid #1a3c8f;
+            border-radius: 10px;
+            width: 420px;
+            max-width: 90%;
+            margin: 30px auto;
+            padding: 10px 25px 25px 25px;
+            text-align: center;
+        }
+
+        .box h2 {
+            color: #1a3c8f;
+            border-bottom: 2px solid #6f9be8;
+            padding-bottom: 5px;
+        }
+
+        input, select {
+            border: 1px solid #6f9be8;
+            border-radius: 6px;
+            padding: 6px;
+            font-family: Tahoma, sans-serif;
+            font-size: 15px;
+        }
+
+        #num1, #num2 {
+            width: 90px;
+        }
+
+        button {
+            background-color: #1a3c8f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 18px;
+            font-family: Tahoma, sans-serif;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2f5fd0;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #1a3c8f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>ماشین حساب</h2>
+
+        <input type="text" id="num1" placeholder="عدد اول">
+
+        <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">×</option>
+            <option value="/">÷</option>
+        </select>
+
+        <input type="text" id="num2" placeholder="عدد دوم">
+
+        <button onclick="calculate()">=</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculate() {
+            var a = document.getElementById("num1").value.trim();
+            var b = document.getElementById("num2").value.trim();
+            var op = document.getElementById("operator").value;
+            var result = document.getElementById("result");
+
+            // اگه خالی بود
+            if (a == "" || b == "") {
+                result.innerHTML = "هر دو عدد را وارد کنید";
+                return;
+            }
+
+            // اگه عدد نبود
+            if (isNaN(a) || isNaN(b)) {
+                result.innerHTML = "فقط عدد وارد کنید";
+                return;
+            }
+
+            a = Number(a);
+            b = Number(b);
+            var answer;
+
+            if (op == "+") {
+                answer = a + b;
+            } else if (op == "-") {
+                answer = a - b;
+            } else if (op == "*") {
+                answer = a * b;
+            } else if (op == "/") {
+                if (b == 0) {
+                    result.innerHTML = "تقسیم بر صفر ممکن نیست";
+                    return;
+                }
+                answer = a / b;
+            }
+
+            result.innerHTML = "نتیجه: " + answer;
+        }
+    </script>
+
+</body>
+</html>

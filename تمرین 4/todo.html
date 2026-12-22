@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لیست کارها</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: #eef3fb;
+            line-height: 2;
+            padding: 20px;
+        }
+
+        .box {
+            background-color: white;
+            border: 1px solid #1a3c8f;
+            border-radius: 10px;
+            width: 420px;
+            max-width: 90%;
+            margin: 30px auto;
+            padding: 10px 25px 25px 25px;
+            text-align: center;
+        }
+
+        .box h2 {
+            color: #1a3c8f;
+            border-bottom: 2px solid #6f9be8;
+            padding-bottom: 5px;
+        }
+
+        input {
+            border: 1px solid #6f9be8;
+            border-radius: 6px;
+            padding: 6px;
+            font-family: Tahoma, sans-serif;
+            font-size: 15px;
+            width: 240px;
+        }
+
+        button {
+            background-color: #1a3c8f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 18px;
+            font-family: Tahoma, sans-serif;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2f5fd0;
+        }
+
+        #taskList {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        #taskList li {
+            background-color: #f3f7ff;
+            border: 1px solid #c9d8f5;
+            border-radius: 6px;
+            padding: 4px 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        #taskList li.done span {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        #taskList li button {
+            float: left;
+            background-color: #c0392b;
+            padding: 2px 12px;
+            font-size: 13px;
+        }
+
+        #taskList li button:hover {
+            background-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>لیست کارها</h2>
+
+        <input type="text" id="taskText" placeholder="کار خود را بنویسید">
+        <button onclick="addTask()">+</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        var input = document.getElementById("taskText");
+        var list = document.getElementById("taskList");
+
+        function addTask() {
+            var text = input.value.trim();
+
+            if (text == "") {
+                alert("یک کار بنویسید");
+                return;
+            }
+
+            var li = document.createElement("li");
+
+            var span = document.createElement("span");
+            span.textContent = text;
+            li.appendChild(span);
+
+            // دکمه حذف
+            var del = document.createElement("button");
+            del.innerHTML = "حذف";
+            li.appendChild(del);
+
+            // کلیک روی کار = خط کشیدن
+            li.onclick = function () {
+                li.classList.toggle("done");
+            };
+
+            // حذف کار
+            del.onclick = function (e) {
+                e.stopPropagation(); // که خط نخوره
+                list.removeChild(li);
+            };
+
+            list.appendChild(li);
+            input.value = "";
+            input.focus();
+        }
+
+        // با زدن اینتر هم اضافه بشه
+        input.onkeypress = function (e) {
+            if (e.key == "Enter") {
+                addTask();
+            }
+        };
+    </script>
+
+</body>
+</html>
